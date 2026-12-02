@@ -42,3 +42,16 @@ export type Message = {
   madul:      string
   session_id: string
 }
+
+export type TlsOptions = {
+  tlsCa?:            string
+  tlsCert?:          string
+  tlsKey?:           string
+  tlsKeyPassphrase?: string
+}
+
+export type Details = {
+  madul:      string
+  session_id: string
+  message:    unknown
+}

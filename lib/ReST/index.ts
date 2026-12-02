@@ -29,7 +29,7 @@ export const handlers: Readonly<VerbHandler> = {
 
 export default async (req: Request, session: Bun.Server<Session>) => {
   const can_handle = Object.keys(handlers).includes(req.method)
-  if (can_handle   ) return await handlers[req.method as keyof typeof handlers](req)
   if (wants_ws(req)) return upgrade(req, session)
+  if (can_handle   ) return await handlers[req.method as keyof typeof handlers](req)
   return new Response("Unsupported request", { status: 400 })
 }

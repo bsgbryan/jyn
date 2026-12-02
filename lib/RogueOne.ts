@@ -1,9 +1,11 @@
 import type { Madul } from "@bsgbryan/madul"
+
 import type {
   $launchParams,
+  Details,
   HandleParams,
   Senders,
-} from "+types"
+} from "./types"
 
 import cluster from "cluster"
 
@@ -62,11 +64,12 @@ const workers: Worker[] = []
 
 process.on("worker", (w: Worker) => workers.push(w))
 
-onmessage = async ({ data: { madul, session_id, message } }) => {
+self.onmessage = async (msg: MessageEvent<Details>) => {
+  const { madul, message, session_id } = msg.data
+
   if (!handlers.has(madul)) {
     try {
       const root = madul.startsWith('jyn') ? ROOT : undefined
-
       handlers.set(madul, await bootstrap(madul, undefined, root))
     }
     catch (e) {
