@@ -34,7 +34,7 @@
   "type": "module",
   "license": "MIT",
   "dependencies": {
-    "@bsgbryan/madul": "^2026.5.31",
+    "@bsgbryan/madul": "2026.12.1",
     "yargs": "^18.0.0"
   },
   "devDependencies": {
