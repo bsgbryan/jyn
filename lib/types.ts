@@ -35,3 +35,10 @@ export type Result = string | {
   content?: string,
   format?: keyof object,
 }
+
+export type Message = {
+  content:    string
+  format:    'BINARY' | 'ERROR' | 'JSON' | 'TEXT'
+  madul:      string
+  session_id: string
+}
